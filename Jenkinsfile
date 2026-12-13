@@ -4,20 +4,20 @@ pipeline {
   stages {
     stage('Build') {
       steps {
-        sh 'python3 -m py_compile app.py test_app.py'
-        sh 'echo "Jenkins Build stage passed"'
+        bat 'python -m py_compile app.py test_app.py'
+        bat 'echo Jenkins Build stage passed'
       }
     }
 
     stage('Test') {
       steps {
-        sh 'python3 -c "import test_app; test_app.test_greet(); print(\\"JENKINS UNIT TESTS PASSED\\")"'
+        bat 'python -c "import test_app; test_app.test_greet(); print(\\"JENKINS UNIT TESTS PASSED\\")"'
       }
     }
 
     stage('Package') {
       steps {
-        sh 'mkdir -p dist && tar -czf dist/app-jenkins.tar.gz app.py test_app.py'
+        bat 'if not exist dist mkdir dist && tar -czf dist/app-jenkins.tar.gz app.py test_app.py'
         archiveArtifacts artifacts: 'dist/app-jenkins.tar.gz', fingerprint: true
       }
     }
