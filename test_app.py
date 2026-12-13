@@ -1,4 +1,4 @@
 from app import greet
 
 def test_greet():
-    assert greet("Lab") == "Hello, Lab!"
+    assert greet("Lab") == "HELLO, LAB!"
