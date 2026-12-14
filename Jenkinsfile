@@ -17,8 +17,7 @@ pipeline {
 
     stage('Package') {
       steps {
-        sh 'if not exist dist mkdir dist && tar -czf dist/app-jenkins.tar.gz app.py test_app.py'
-        archiveArtifacts artifacts: 'dist/app-jenkins.tar.gz', fingerprint: true
+        sh 'mkdir -p dist && tar -czf dist/app-jenkins.tar.gz app.py test_app.py'
       }
     }
   }
